@@ -1,0 +1,32 @@
+SEED: 42
+TASK: regression
+DATA:
+  source: "generator"
+  target: "y"
+  generator:
+    name: "poly_regression"
+    params:
+      n_samples: 2000
+      n_features: 8
+      poly_degree: 3
+      noise: 0.4
+  test_size: 0.2
+PREPROCESS:
+  steps:
+    - { name: "standard_scaler" }
+MODEL:
+  # name: "linear_regression"
+  # name: "svm_regressor"
+  # name: "decision_tree_regressor"
+  # name: "bagging_regressor"
+  name: "random_forest_regressor"
+  params:
+    n_estimators: 200
+    max_depth: 16
+    min_samples_split: 4
+    max_features: 0.7
+TRAIN:
+  max_iter: 2000
+  tol: 1.0e-6
+LOG:
+  level: "INFO"
