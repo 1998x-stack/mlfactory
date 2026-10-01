@@ -36,3 +36,27 @@ python -m mlfactory.cli --cfg configs/regression.yaml
 # Train classification (uses a generator + preprocess)
 python -m mlfactory.cli --cfg configs/classification.yaml
 ```
+
+
+## What’s new
+- **StratifiedKFold** utilities (`mlfactory.core.cv`) and `cross_val_score(...)`.
+- **Random Forest feature importances**: `model.feature_importances_` (mean impurity decrease).
+- **OOB early stopping** for `bagging_*` and `random_forest_*`:
+  - Params: `oob_early_stop` (bool), `oob_eval_every`, `oob_patience`, `oob_min_delta`
+  - Attributes: `n_estimators_fitted_`, `oob_score_` (cls), `oob_mse_` (reg), `oob_history_`.
+- **Clustering metrics** in `mlfactory.core.metrics`:
+  - `silhouette_score(X, labels)`
+  - `nmi_score(y_true, labels_pred)`
+
+
+## CLI (clustering)
+If your dataset contains a ground-truth target column, the CLI will print **Silhouette** and **NMI**:
+```yaml
+TASK: clustering
+DATA:
+  source: generator
+  target: "label"     # optional; if present, NMI is reported
+  generator:
+    name: blobs
+    params: { n_samples: 900, n_features: 4, n_classes: 3 }
+```

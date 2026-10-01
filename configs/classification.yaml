@@ -1,33 +1,24 @@
 SEED: 42
-TASK: classification
+TASK: clustering
 DATA:
   source: "generator"
-  target: "label"
+  target: "label"         # <- include to enable NMI reporting
   generator:
     name: "blobs"
     params:
-      n_samples: 1200
-      n_features: 6
-      n_classes: 4
-      cluster_std: 1.2
-  test_size: 0.25
+      n_samples: 900
+      n_features: 4
+      n_classes: 3
+      cluster_std: 1.0
 PREPROCESS:
   steps:
     - { name: "standard_scaler" }
 MODEL:
-  # name: "linear_classifier"
-  # name: "svm_classifier"
-  # name: "decision_tree_classifier"
-  # name: "bagging_classifier"
-  name: "random_forest_classifier"
+  name: "kmeans"
   params:
-    # For trees/forests
-    n_estimators: 100
-    max_depth: 12
-    min_samples_split: 4
-    max_features: "sqrt"   # "sqrt"|"log2"|int|float(0,1]
-TRAIN:
-  max_iter: 1000
-  tol: 1.0e-6
+    n_clusters: 3
+    n_init: 5
+    max_iter: 300
+    tol: 1.0e-4
 LOG:
   level: "INFO"
